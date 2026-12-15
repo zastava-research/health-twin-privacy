@@ -13,7 +13,7 @@ A coach asks about sleep duration and gets a clue about whether Thursday counted
 | Whole exchange under the original rule | **1.48× · Pass** |
 | Second reply given the first | **2.22× · Fail** |
 | Truthful confirmations preserved after repair | **93.87%** |
-| Gap to the certified upper bound | **< 0.00044 percentage points** |
+| Gap to the certified upper bound (with the first rule fixed) | **< 0.00044 percentage points** |
 | Altered certificates rejected | **6 of 6** |
 
 ## Quick start
@@ -24,7 +24,9 @@ Run from the repository root with Python 3.10+ and its standard library.
 python3 -I -S owner_audit.py
 ~~~
 
-The demo runs offline. You can also [issue and verify a receipt separately](docs/AUDIT.md#checking-the-results-locally).
+The sleep demo produces a **334-byte certificate**. It identifies the mixture that exposes the leak, specifies the repaired rule and provides evidence for an upper bound on how often the twin can safely say “yes”. The owner can verify all three offline using the local model and exact arithmetic, without running an optimizer.
+
+You can [issue and verify the certificate in separate processes](docs/AUDIT.md#checking-the-results-locally).
 
 ## How one reply gives away a clue
 
