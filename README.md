@@ -24,7 +24,7 @@ Run from the repository root with Python 3.10+ and its standard library.
 python3 -I -S owner_audit.py
 ~~~
 
-The sleep demo produces a **334-byte certificate**. It identifies the mixture that exposes the leak, specifies the repaired rule and provides evidence for an upper bound on how often the twin can safely say “yes”. The owner can verify all three offline using the local model and exact arithmetic, without running an optimizer.
+The sleep demo produces a **334-byte certificate**. It identifies the mixture that exposes the leak, specifies the repaired rule and provides evidence for an upper bound on how often the twin can safely confirm that average sleep reached seven hours. The owner can verify all three offline using the local model and exact arithmetic, without running an optimizer.
 
 You can [issue and verify the certificate in separate processes](docs/AUDIT.md#checking-the-results-locally).
 
