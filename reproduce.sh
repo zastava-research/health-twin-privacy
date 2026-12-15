@@ -9,8 +9,9 @@ print("Python", sys.version.split()[0])'
 lean_pin=leanprover/lean4:v4.17.0
 elan run "$lean_pin" lean --version
 python3 -I -S owner_audit.py
-python3 -I -S sharing_cases.py
-elan run "$lean_pin" lean ScenarioEdges.lean
+python3 -I -S benchmarks/sharing_cases.py
+elan run "$lean_pin" lean proofs/ScenarioEdges.lean
+cd experiments/memory
 python3 -I -S late_choice.py
 python3 -I -S two_requests.py
 elan run "$lean_pin" lean LateChoice.lean

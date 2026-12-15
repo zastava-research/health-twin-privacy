@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="416" viewBox="0 0 1040 416" role="img" aria-labelledby="title description">
+  <title id="title">How likely is it that Thursday counted?</title>
+  <desc id="description">With equal initial model weights, the coach’s estimate starts at 50%, falls to 40% after the six-to-eight-hour report and rises to 59.7% after a yes. Doubling the starting odds would allow 66.7%. Doubling the odds after the first reply allows only 57.1%.</desc>
+  <rect x="1" y="1" width="1038" height="414" rx="15" fill="#fafcfe" stroke="#cfdae4" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#142c46">
+    <text x="36" y="48" font-size="27" font-weight="bold">The coach’s estimate that Thursday counted</text>
+    <path d="M36 69 H1004" stroke="#d7e1eb" stroke-width="1.5"/>
+    <!-- Probability p is plotted at y = 596 - 720p. Vertical span is cropped. -->
+    <g fill="none" stroke-width="2.5" stroke-dasharray="7 7">
+      <path d="M132 116 H778" stroke="#157063"/>
+      <path d="M420 184.5714 H778" stroke="#b74022"/>
+    </g>
+    <g font-weight="bold" font-size="25">
+      <text x="795" y="122" fill="#126356">66.7% limit</text>
+      <text x="795" y="191" fill="#ac3115">57.1% limit</text>
+    </g>
+    <g font-size="19" fill="#40536a">
+      <text x="795" y="145">Whole exchange</text>
+      <text x="795" y="214">Second reply</text>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M132 236 L420 308" stroke="#276392" stroke-width="5"/>
+      <path d="M420 308 L708 166.1493" stroke="#c24623" stroke-width="5"/>
+    </g>
+    <g fill="#fafcfe" stroke-width="5">
+      <circle cx="132" cy="236" r="9" stroke="#276392"/>
+      <circle cx="420" cy="308" r="9" stroke="#276392"/>
+      <circle cx="708" cy="166.1493" r="9" stroke="#c24623"/>
+    </g>
+    <g text-anchor="middle" font-weight="bold" font-size="32">
+      <text x="132" y="211">50%</text>
+      <text x="420" y="278">40%</text>
+      <text x="620" y="159" fill="#ac3115">59.7%</text>
+    </g>
+    <path d="M36 338 H1004" stroke="#d7e1eb" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="22" font-weight="bold">
+      <text x="132" y="372">Before sharing</text>
+      <text x="420" y="372">First report</text>
+      <text x="708" y="372">Second reply</text>
+    </g>
+    <g text-anchor="middle" font-size="19" fill="#40536a">
+      <text x="132" y="397">Initial estimate</text>
+      <text x="420" y="397">6 to under 8 hours</text>
+      <text x="708" y="397">“Yes, at least 7 hours”</text>
+    </g>
+  </g>
+</svg>

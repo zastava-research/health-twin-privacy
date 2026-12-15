@@ -10,7 +10,7 @@ from statistics import median
 import sys
 from time import perf_counter_ns
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from scenario_edges import find_failure, scenario_rows, verify_failure_or_safety
 
 CAP = F(2)

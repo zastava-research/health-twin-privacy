@@ -27,6 +27,20 @@ The cumulative tests catch one-sided support. Histories impossible under both wo
 
 Initially x = y = 1. Both endpoints pass. At t = 1/2, R(broad) = 1/3 and D(broad) = 1/2. For the complete fine path the masses are 5/54 and 1/16. Their ratio is 40/27. But after broad the conditional fine probabilities are 5/18 and 1/8. Their ratio is **20/9**. The first reply had moved the odds in the other direction by 2/3. Multiplication gives (2/3)(20/9) = 40/27. The second answer fails the incremental cap even though the cumulative cap holds.
 
+## From two safe models to an unsafe reply
+
+The first report tells the coach that the average was at least six but under eight hours. The coach asks, “Was it at least seven?” Under the original rule the twin answers “yes” whenever it can. For each model, divide the fine mass by the broad mass in the same world to get the conditional probability of “yes”.
+
+| Initial model | Thursday omitted (D) | Thursday included (R) | Factor on inclusion odds |
+|---|---:|---:|---:|
+| A (scenario 0) | 5/72 ≈ 6.94% | 5/36 ≈ 13.89% | 2 |
+| B (scenario 1) | 5/24 ≈ 20.83% | 5/12 ≈ 41.67% | 2 |
+| Equal initial weights | 1/8 = 12.50% | 5/18 ≈ 27.78% | 20/9 ≈ 2.22 |
+
+Mix the **joint** probabilities before conditioning. With Thursday included, the broad report is equally likely in A and B. With Thursday omitted, it occurs with probability 3/5 in A versus 2/5 in B. After the report, A therefore carries half the weight in R but three fifths in D. This shifts D toward the model where “yes” is rarer.
+
+The [figure in the overview](sleep-inclusion.svg) uses two separate assumptions. The two models start with equal weights, and the coach initially assigns a 50% chance to Thursday's inclusion. The first reply takes the odds from 1 to 2/3, a probability of 40%. The second takes the odds to 40/27, a probability of 40/67 ≈ 59.7%. A twofold increase from the starting odds would allow 2/3 ≈ 66.7% probability. From the odds just before “yes”, the corresponding ceiling is 4/7 ≈ 57.1%. Only the latter is exceeded.
+
 ## Why finitely many checks cover a continuum
 
 For any finite list of paired laws mixed with common weights, transcript masses are affine in the weights for a fixed policy. Suppose R(c)D(h) > B D(c)R(h). Then both parents have positive mass. Set k = D(c)/D(h) at this witness. On the slice D(c)−kD(h) = 0 maximize the linear expression R(c)−BkR(h). A vertex of this simplex slice uses at most two generators because normalization and the slice impose at most two independent equalities. A positive maximum gives a violation there. If D(h) vanishes there, the cumulative parent test already fails because R(h) is positive. Exchange R and D for the other direction. Cumulative tests alone are affine here.
@@ -60,4 +74,30 @@ Now allow p as low as 1/5 while keeping the upper endpoint 3/4. The confirmation
 
 The receipt binds a local model identifier, witness, candidate rates, challenge and exact scores. The verifier reconstructs the tree from its own fixed specification. The hash identifies the model. It does not authenticate the producer. Other valid certificates can pass. The demonstration checks six specified mutations, not every possible alteration. It assumes trusted local code and does not attest execution, delivery, the recipient's actual belief or storage security. A change of question, knowledge or visible history needs a fresh audit.
 
-[ScenarioEdges.lean](ScenarioEdges.lean) checks integer lemmas including the balanced slice, quadratic sign criterion, rotated cone and selected event bounds. The probabilistic reduction, Python code, receipt handling and benchmark assumptions remain outside Lean. The finite-support argument has a classical precedent in [Pinelis, Corollary 4](https://arxiv.org/abs/1204.0249). See also [Pufferfish verification](https://arxiv.org/abs/2008.01704) and [robust channel design](https://www.mdpi.com/1099-4300/26/3/233).
+[ScenarioEdges.lean](../proofs/ScenarioEdges.lean) checks integer lemmas including the balanced slice, quadratic sign criterion, rotated cone and selected event bounds. The probabilistic reduction, Python code, receipt handling and benchmark assumptions remain outside Lean. The finite-support argument has a classical precedent in [Pinelis, Corollary 4](https://arxiv.org/abs/1204.0249). See also [Pufferfish verification](https://arxiv.org/abs/2008.01704) and [robust channel design](https://www.mdpi.com/1099-4300/26/3/233).
+
+## Checking the results locally
+
+From the repository root, issue and verify a receipt in separate processes with Python 3.10+.
+
+~~~sh
+python3 -I -S owner_audit.py issue > receipt.json
+python3 -I -S owner_audit.py verify receipt.json
+~~~
+
+Keep the receipt local. The [checker](../owner_audit.py) recomputes the feasibility tests and utility bound from the model. The [transcript arithmetic](../src/knowledge_region.py) builds prefix masses and the [pair test](../src/scenario_edges.py) checks the continuous set of mixtures.
+
+## Reading the six benchmark rows
+
+Run `python3 -I -S benchmarks/sharing_cases.py` from the repository root. The [benchmark generator](../benchmarks/sharing_cases.py) specifies broad and nested fine counts out of 20 for each metric, world and model. The first two metrics are sleep and steps. The third, when present, is heart rate variability. With probability 0, 1/2 or 3/4 the metrics use a common uniform rank. Otherwise their ranks are independent. The initial weights of the paired models stay fixed throughout the exchange.
+
+The output columns give the number of reports, dependence probability, signed guard count, first-only score, ceiling ignoring privacy, the first failure under maximum precision and elapsed seconds. In all six rows the first failure is cumulative at a broad report followed by a fine report. This differs from the sleep example, where only the conditional test fails on that path.
+
+A fine report earns two points, a broad report one and a refusal zero. If the broad count is b and the fine count is f, the expected score at full precision is (b + f)/20 points for that metric. Average equally over both models and both worlds, then divide the total by twice the number of reports.
+
+| Reports | Signed guards | Answer only the first | Ceiling ignoring privacy |
+|---|---:|---:|---:|
+| Two | 48 | 79/320 ≈ 24.69% | 79/160 ≈ 49.38% |
+| Three | 156 | 79/480 ≈ 16.46% | 39/80 = 48.75% |
+
+The marginal distributions are the same at all three dependence levels. These scores bound the safe optimum. The gap between them does not establish how much a jointly designed plan could improve the first-only score.

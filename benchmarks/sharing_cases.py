@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from scenario_edges import find_failure, scenario_rows, verify_failure_or_safety
 
 # Each pair gives counts in broad and in its fine subset out of 20.

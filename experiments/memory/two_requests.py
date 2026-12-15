@@ -103,7 +103,7 @@ def encoder_cells(raw):
 
 
 def prices(intervals, weights):
-    """Multiply necessary inequalities by nonnegative integers. See PROOF.md."""
+    """Multiply necessary inequalities by nonnegative integers. See the certificate format in README.md."""
     require(len(weights) == 56 and min(weights) >= 0, "invalid multiplier row")
     constant = scale = 0
     a, b, l, h = [], [], [], []
@@ -174,10 +174,10 @@ def two_raw_floor():
 
 
 def main():
-    lines = Path(__file__).with_name("prices.txt").read_text().splitlines()
+    lines = Path(__file__).with_name("multipliers.txt").read_text().splitlines()
     rows = iter([int(x) for x in line.split()] for line in lines if not line.startswith("#"))
     raw, summary = [(floor(flag), ceiling(flag, rows)) for flag in (True, False)]
-    require(next(rows, None) is None, "unused prices")
+    require(next(rows, None) is None, "unused multipliers")
     for name, (lo, hi) in [("raw", raw), ("summary", summary)]:
         require(lo <= hi, "inconsistent bounds")
         print(f"{name}: [{lo}, {hi}]  ({float(lo):.6%} to {float(hi):.6%})")
